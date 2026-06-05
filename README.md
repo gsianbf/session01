@@ -79,3 +79,9 @@ docker compose up --build
 ```
 
 La API quedará disponible en `http://localhost:8000`.
+
+Variables de entorno opcionales:
+- `APP_ENV` (`development` por defecto; en `production` exige credenciales/secret seguras)
+- `JWT_SECRET` (se recomienda usar un valor largo y seguro)
+- `AUTH_USERNAME` (por defecto: `admin`)
+- `AUTH_PASSWORD` (por defecto: `admin123`)

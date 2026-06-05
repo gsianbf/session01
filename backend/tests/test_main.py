@@ -1,5 +1,3 @@
-from time import sleep
-
 import jwt
 from fastapi.testclient import TestClient
 
@@ -26,11 +24,11 @@ def test_issue_token_with_invalid_credentials() -> None:
     response = client.post("/token", json={"username": "admin", "password": "wrong"})
 
     assert response.status_code == 401
+    assert response.json()["detail"] == "Invalid credentials"
 
 
 def test_refresh_token_returns_new_access_token() -> None:
     original = client.post("/token", json={"username": "admin", "password": "admin123"}).json()["access_token"]
-    sleep(1)
 
     response = client.post("/refresh", json={"token": original})
 
